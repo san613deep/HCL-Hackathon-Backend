@@ -1,4 +1,10 @@
-from pymongo import MongoClient
+from motor.motor_asyncio import AsyncIOMotorClient
+from dotenv import load_dotenv
+import os
 
-client = MongoClient("YOUR_MONGODB_ATLAS_URL")
-db = client["hackathon_db"]
+load_dotenv()
+
+MONGO_URI = os.getenv("MONGO_URI")
+
+client = AsyncIOMotorClient(MONGO_URI)
+db = client["hclhackathon"]
